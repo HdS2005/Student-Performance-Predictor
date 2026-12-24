@@ -1,0 +1,209 @@
+{
+  "n_students": 480,
+  "class_counts": {
+    "M": 211,
+    "H": 142,
+    "L": 127
+  },
+  "cv": "10-fold x 3 repeats",
+  "comparison": {
+    "majority": {
+      "accuracy": 0.4396,
+      "accuracy_std": 0.0064,
+      "macro_f1": 0.2036,
+      "macro_f1_std": 0.002,
+      "qwk": 0.0,
+      "qwk_std": 0.0,
+      "risk_recall": 0.0,
+      "risk_recall_std": 0.0,
+      "risk_precision": 0.0,
+      "risk_precision_std": 0.0
+    },
+    "logistic": {
+      "accuracy": 0.7757,
+      "accuracy_std": 0.0606,
+      "macro_f1": 0.7824,
+      "macro_f1_std": 0.0598,
+      "qwk": 0.7931,
+      "qwk_std": 0.0655,
+      "risk_recall": 0.8425,
+      "risk_recall_std": 0.1001,
+      "risk_precision": 0.8473,
+      "risk_precision_std": 0.0925
+    },
+    "naive_bayes": {
+      "accuracy": 0.6174,
+      "accuracy_std": 0.0567,
+      "macro_f1": 0.622,
+      "macro_f1_std": 0.0608,
+      "qwk": 0.6976,
+      "qwk_std": 0.0555,
+      "risk_recall": 0.8036,
+      "risk_recall_std": 0.1275,
+      "risk_precision": 0.7638,
+      "risk_precision_std": 0.1189
+    },
+    "random_forest": {
+      "accuracy": 0.7743,
+      "accuracy_std": 0.0597,
+      "macro_f1": 0.7808,
+      "macro_f1_std": 0.0586,
+      "qwk": 0.7903,
+      "qwk_std": 0.0697,
+      "risk_recall": 0.8372,
+      "risk_recall_std": 0.0943,
+      "risk_precision": 0.8691,
+      "risk_precision_std": 0.0944
+    },
+    "grad_boosting": {
+      "accuracy": 0.7375,
+      "accuracy_std": 0.0717,
+      "macro_f1": 0.7456,
+      "macro_f1_std": 0.0688,
+      "qwk": 0.7581,
+      "qwk_std": 0.0732,
+      "risk_recall": 0.859,
+      "risk_recall_std": 0.0958,
+      "risk_precision": 0.8365,
+      "risk_precision_std": 0.0856
+    }
+  },
+  "best_model": "logistic",
+  "tests_vs_best": {
+    "majority": {
+      "t": 25.395446191996346,
+      "p": 2.3216136553054674e-21,
+      "mean_diff": 0.578822719474552
+    },
+    "naive_bayes": {
+      "t": 6.561635004601534,
+      "p": 3.455047825584264e-07,
+      "mean_diff": 0.16038157605023606
+    },
+    "random_forest": {
+      "t": 0.0858724842917651,
+      "p": 0.9321579324184998,
+      "mean_diff": 0.0015822895369751973
+    },
+    "grad_boosting": {
+      "t": 2.218130708713782,
+      "p": 0.034535348136050824,
+      "mean_diff": 0.03682251470428539
+    }
+  },
+  "ablation": {
+    "behaviour": {
+      "accuracy": 0.7347,
+      "accuracy_std": 0.0519,
+      "macro_f1": 0.7427,
+      "macro_f1_std": 0.0512,
+      "qwk": 0.759,
+      "qwk_std": 0.0555,
+      "risk_recall": 0.8607,
+      "risk_recall_std": 0.1049,
+      "risk_precision": 0.852,
+      "risk_precision_std": 0.0837
+    },
+    "behaviour+context": {
+      "accuracy": 0.7757,
+      "accuracy_std": 0.0606,
+      "macro_f1": 0.7824,
+      "macro_f1_std": 0.0598,
+      "qwk": 0.7931,
+      "qwk_std": 0.0655,
+      "risk_recall": 0.8425,
+      "risk_recall_std": 0.1001,
+      "risk_precision": 0.8473,
+      "risk_precision_std": 0.0925
+    },
+    "all": {
+      "accuracy": 0.766,
+      "accuracy_std": 0.0521,
+      "macro_f1": 0.7731,
+      "macro_f1_std": 0.0512,
+      "qwk": 0.7833,
+      "qwk_std": 0.0523,
+      "risk_recall": 0.835,
+      "risk_recall_std": 0.0937,
+      "risk_precision": 0.8534,
+      "risk_precision_std": 0.0842
+    }
+  },
+  "importance": {
+    "absence_days": 0.1906,
+    "visited_resources": 0.0849,
+    "raised_hands": 0.0753,
+    "relation": 0.0599,
+    "topic": 0.0449,
+    "parent_survey": 0.0309,
+    "announcements_view": 0.0241,
+    "discussion": 0.0149,
+    "parent_satisfaction": 0.0135,
+    "stage": 0.0126,
+    "section": 0.0098,
+    "grade": 0.0067,
+    "semester": 0.0046
+  },
+  "threshold": {
+    "threshold": 0.491,
+    "recall": 0.8503937007874016,
+    "precision": 0.8307692307692308,
+    "flag_rate": 0.2708333333333333
+  },
+  "fairness": [
+    {
+      "attribute": "gender",
+      "group": "F",
+      "n": 175,
+      "at_risk_n": 24,
+      "recall": 0.875,
+      "false_alarm_rate": 0.0331,
+      "flag_rate": 0.1486
+    },
+    {
+      "attribute": "gender",
+      "group": "M",
+      "n": 305,
+      "at_risk_n": 103,
+      "recall": 0.8447,
+      "false_alarm_rate": 0.0842,
+      "flag_rate": 0.341
+    },
+    {
+      "attribute": "nationality",
+      "group": "Iraq",
+      "n": 22,
+      "at_risk_n": 0,
+      "recall": NaN,
+      "false_alarm_rate": 0.0,
+      "flag_rate": 0.0
+    },
+    {
+      "attribute": "nationality",
+      "group": "Jordan",
+      "n": 172,
+      "at_risk_n": 37,
+      "recall": 0.8378,
+      "false_alarm_rate": 0.037,
+      "flag_rate": 0.2093
+    },
+    {
+      "attribute": "nationality",
+      "group": "KW",
+      "n": 179,
+      "at_risk_n": 68,
+      "recall": 0.8529,
+      "false_alarm_rate": 0.0991,
+      "flag_rate": 0.3855
+    },
+    {
+      "attribute": "nationality",
+      "group": "Palestine",
+      "n": 28,
+      "at_risk_n": 0,
+      "recall": NaN,
+      "false_alarm_rate": 0.0,
+      "flag_rate": 0.0
+    }
+  ]
+}
